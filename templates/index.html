@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Finance Helper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div class="animated-bg" aria-hidden="true">
+        <span class="orb orb-one"></span>
+        <span class="orb orb-two"></span>
+        <span class="orb orb-three"></span>
+        <span class="orb orb-four"></span>
+        <span class="money-float coin-one">₿</span>
+        <span class="money-float coin-two">$</span>
+        <span class="money-float coin-three">₨</span>
+        <span class="money-float coin-four">%</span>
+    </div>
+
+    <main class="app-shell">
+        <section class="hero-card glass-card">
+            <div class="hero-copy">
+                <p class="eyebrow">Voice enabled web app</p>
+                <h1>Personal Finance Helper</h1>
+                <p class="subtitle">
+                    A beginner-friendly assistant for budgeting, saving, expenses, debt basics, and monthly money planning.
+                </p>
+                <div class="hero-actions">
+                    <button id="speakIntroBtn" class="secondary-btn">Read intro aloud</button>
+                    <button id="clearChatBtn" class="ghost-btn">Clear chat</button>
+                </div>
+            </div>
+
+            <div class="voice-settings glass-mini-card">
+                <p class="eyebrow">Voice settings</p>
+                <h2>Assistant voice</h2>
+
+                <label class="control-label" for="voiceSelect">Choose voice preset</label>
+                <select id="voiceSelect" class="voice-select">
+                    <option value="female-soft">Female 1 — Soft Guide</option>
+                    <option value="female-clear">Female 2 — Clear Coach</option>
+                    <option value="female-bright">Female 3 — Bright Helper</option>
+                    <option value="male-calm">Male 1 — Calm Advisor</option>
+                    <option value="male-deep">Male 2 — Deep Mentor</option>
+                    <option value="male-clear">Male 3 — Clear Planner</option>
+                </select>
+
+                <label class="control-label" for="speechLanguage">Microphone language / accent</label>
+                <select id="speechLanguage" class="voice-select">
+                    <option value="en-US">English — US</option>
+                    <option value="en-GB">English — UK</option>
+                    <option value="en-IN">English — South Asian / India</option>
+                    <option value="en-AU">English — Australia</option>
+                </select>
+                <p class="voice-hint">Tip: if your accent is Sri Lankan/South Asian, try English — South Asian / India.</p>
+
+                <div class="speed-row">
+                    <label class="control-label" for="voiceSpeed">Voice speed</label>
+                    <span id="speedValue">0.95x</span>
+                </div>
+                <input id="voiceSpeed" class="speed-slider" type="range" min="0.60" max="1.40" step="0.05" value="0.95" />
+
+                <button id="testVoiceBtn" class="small-btn" type="button">Test voice</button>
+                <p id="voiceHint" class="voice-hint">Loading browser voices...</p>
+            </div>
+
+            <div class="money-orb" aria-hidden="true">
+                <span>💸</span>
+            </div>
+        </section>
+
+        <section class="grid-layout">
+            <section class="panel chat-panel glass-card">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Finance chatbot</p>
+                        <h2>Ask a money question</h2>
+                    </div>
+                    <span id="statusBadge" class="status-badge">Ready</span>
+                </div>
+
+                <div id="chatMessages" class="chat-messages glass-inner">
+                    <div class="message bot-message">
+                        <div class="avatar">💡</div>
+                        <div class="bubble">
+                            <strong>Finance Helper</strong>
+                            <p>Hi! Ask me about budgets, saving, debt, expenses, emergency funds, or student money planning.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-form">
+                    <input id="messageInput" type="text" placeholder="Example: Help me make a monthly budget" autocomplete="off" />
+                    <button type="button" id="voiceBtn" class="icon-btn" title="Use voice input">🎙️</button>
+                    <button type="submit">Send</button>
+                </form>
+                <p id="speechPreview" class="speech-preview">Voice transcript preview will appear here.</p>
+            </section>
+
+            <section class="panel budget-panel glass-card">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Budget analyzer</p>
+                        <h2>Check your monthly balance</h2>
+                    </div>
+                </div>
+
+                <form id="budgetForm" class="budget-form">
+                    <label>Monthly income
+                        <input type="number" id="income" min="0" step="0.01" placeholder="Example: 80000" />
+                    </label>
+                    <label>Rent / hostel / housing
+                        <input type="number" id="rent" min="0" step="0.01" placeholder="Example: 25000" />
+                    </label>
+                    <label>Food
+                        <input type="number" id="food" min="0" step="0.01" placeholder="Example: 18000" />
+                    </label>
+                    <label>Transport
+                        <input type="number" id="transport" min="0" step="0.01" placeholder="Example: 7000" />
+                    </label>
+                    <label>Subscriptions
+                        <input type="number" id="subscriptions" min="0" step="0.01" placeholder="Example: 2500" />
+                    </label>
+                    <label>Other expenses
+                        <input type="number" id="other" min="0" step="0.01" placeholder="Example: 10000" />
+                    </label>
+                    <label>Monthly savings goal
+                        <input type="number" id="savings_goal" min="0" step="0.01" placeholder="Example: 10000" />
+                    </label>
+                    <button type="submit">Analyze Budget</button>
+                </form>
+
+                <div id="budgetResult" class="budget-result glass-inner hidden"></div>
+            </section>
+        </section>
+
+        <section class="info-strip glass-card">
+            <div>
+                <strong>Important:</strong>
+                This app gives simple educational money guidance only. It is not professional financial advice.
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
